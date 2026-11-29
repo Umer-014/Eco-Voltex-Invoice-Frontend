@@ -310,6 +310,40 @@ button[type="submit"]:hover:not(:disabled) {
     height: 44px;
   }
 }
+
+.invoice-value-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 16px 20px;
+  background: #f1f8f3;
+  border: 1px solid #cfe7d4;
+  border-radius: 8px;
+  color: #245b32;
+}
+
+.invoice-value-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.invoice-value-row span {
+  font-weight: 600;
+}
+
+.invoice-value-row strong {
+  font-size: 1.5rem;
+}
+
+.invoice-value-total {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid #cfe7d4;
+}
+
 /* Custom Popup Dialog Modal */
 .modal-overlay {
   position: fixed;

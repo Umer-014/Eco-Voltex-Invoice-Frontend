@@ -214,6 +214,24 @@ const InvoiceCreate = () => {
     setForm({ ...form, hasMaterial: nextState });
   };
 
+  const serviceTotal = form.services.reduce(
+    (total, service) =>
+      total + (Number(service.price) || 0) * (Number(service.quantity) || 0),
+    0,
+  );
+  const materialTotal = hasMaterial
+    ? form.materials.reduce(
+        (total, material) =>
+          total + (Number(material.price) || 0) * (Number(material.quantity) || 0),
+        0,
+      )
+    : 0;
+  const subtotal = serviceTotal + materialTotal;
+  const discountTotal = Number(form.discount) || 0;
+  const discountPercentage =
+    subtotal > 0 ? (discountTotal / subtotal) * 100 : 0;
+  const invoiceValue = Math.max(0, subtotal - discountTotal);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -863,6 +881,30 @@ const InvoiceCreate = () => {
               boxSizing: "border-box",
             }}
           />
+        </div>
+
+        <div className="invoice-value-summary" aria-live="polite">
+          <div className="invoice-value-row">
+            <span>Services Subtotal</span>
+            <strong>£{serviceTotal.toFixed(2)}</strong>
+          </div>
+          <div className="invoice-value-row">
+            <span>Materials Subtotal</span>
+            <strong>£{materialTotal.toFixed(2)}</strong>
+          </div>
+          {discountTotal > 0 && (
+            <div className="invoice-value-row">
+              <span>
+                Discount
+                {subtotal > 0 && ` (${discountPercentage.toFixed(2)}%)`}
+              </span>
+              <strong>-£{discountTotal.toFixed(2)}</strong>
+            </div>
+          )}
+          <div className="invoice-value-row invoice-value-total">
+            <span>Estimated Invoice Total</span>
+            <strong>£{invoiceValue.toFixed(2)}</strong>
+          </div>
         </div>
 
         <button type="submit" disabled={isSubmitting}>
